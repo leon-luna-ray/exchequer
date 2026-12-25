@@ -1,0 +1,75 @@
+/* The design system, in two steps:
+   1. The palette: the colors themselves.
+   2. What each color is for. Components only use these, so a theme or dark mode
+      changes them here and nothing else has to know. */
+:root {
+  /* Palette */
+  --ex-black: #1a1a1a;
+  --ex-cream: #fdf9ef;
+  --ex-paper: #fffdf7;
+  --ex-bluegray: #19647e;
+  --ex-verdigris: #28afb0;
+  --ex-pistachio: #8ec187;
+  --ex-yellow: #f4d35e;
+  --ex-orange: #ee964b;
+  --ex-peach: #f1a96a;
+
+  /* The page. Dark mode replaces these */
+  --color-page: var(--ex-cream);
+  --color-surface: var(--ex-paper);
+  --color-text: var(--ex-black);
+  --color-muted: #5c584c;
+  --color-line: #ddd4bd;
+  --color-accent: var(--color-deep);
+  --color-error: #b3261e;
+
+  /* Type */
+  --font-heading: 'Lora', 'Noto Serif', 'Hiragino Mincho ProN', 'Songti SC', 'AppleMyungjo', serif;
+  --font-body: 'Montserrat', system-ui, sans-serif;
+  --text-sm: 0.9375rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.75rem;
+  --text-2xl: 2.25rem;
+
+  /* Space */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+
+  /* The smallest comfortable size to tap */
+  --tap: 2.75rem;
+
+  color-scheme: light;
+}
+
+/* Blocks of color. Other themes replace these: see themes.css */
+:root,
+[data-theme='classic'] {
+  --color-main: var(--ex-verdigris);
+  --color-on-main: var(--ex-black);
+  --color-second: var(--ex-yellow);
+  --color-third: var(--ex-peach);
+  --color-deep: var(--ex-bluegray);
+  --color-soft: var(--ex-pistachio);
+  --color-action: var(--ex-orange);
+  --color-on-block: var(--ex-black);
+  --color-on-deep: var(--ex-cream);
+}
+
+.dark {
+  --color-page: var(--ex-black);
+  --color-surface: #262827;
+  --color-text: var(--ex-cream);
+  --color-muted: #bdb7a6;
+  --color-line: #45453f;
+  --color-accent: var(--ex-cream);
+  --color-error: #ffb4ab;
+
+  color-scheme: dark;
+}

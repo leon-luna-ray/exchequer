@@ -1,7 +1,7 @@
 <template>
-  <section class="form-panel flex-col-1">
-    <h1>{{ title }}</h1>
-    <form @submit.prevent="emit('submit')">
+  <section class="form-panel">
+    <h1 class="block main">{{ title }}</h1>
+    <form class="stack" @submit.prevent="emit('submit')">
       <slot></slot>
     </form>
   </section>

@@ -1,3 +1,11 @@
-@import './base.css';
-@import './fonts.css';
-@import './utilities.css';
+/* Later layers win, whatever the selectors. Styles inside .vue files are not in
+   a layer, so they win over all of these.
+   Keep the imports together: the build drops any that follow another rule. */
+@layer tokens, base, components, utilities;
+@import './tokens.css' layer(tokens);
+@import './themes.css' layer(tokens);
+@import './base.css' layer(base);
+@import './components/button.css' layer(components);
+@import './components/field.css' layer(components);
+@import './components/block.css' layer(components);
+@import './utilities.css' layer(utilities);

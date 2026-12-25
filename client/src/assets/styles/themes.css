@@ -1,0 +1,47 @@
+/* Color themes, chosen in the menu. "classic" is the palette in tokens.css.
+   To add one: give it a block here, and a name in stores/ui.ts. */
+[data-theme='harbor'] {
+  --color-main: #62b2a6;
+  --color-second: #f3e2a9;
+  --color-third: #f4bfa0;
+  --color-deep: #1f4e6b;
+  --color-soft: #c3dfd3;
+  --color-action: #ff8a66;
+}
+
+[data-theme='tiles'] {
+  --color-main: #7fb6e0;
+  --color-second: #f8d978;
+  --color-third: #f6c3ae;
+  --color-deep: #1b4b8f;
+  --color-soft: #cfe2f2;
+  --color-action: #f28a55;
+}
+
+[data-theme='market'] {
+  --color-main: #f4b63f;
+  --color-second: #c3d98f;
+  --color-third: #f7a07a;
+  --color-deep: #1f5c4d;
+  --color-soft: #fadf9b;
+  --color-action: #ec7055;
+}
+
+[data-theme='clay'] {
+  --color-main: #e8926c;
+  --color-second: #f3d283;
+  --color-third: #aecbb4;
+  --color-deep: #7a3226;
+  --color-soft: #f5d0b8;
+  --color-action: #4fb0a6;
+}
+
+[data-theme='petrol'] {
+  --color-main: #17505a;
+  --color-on-main: var(--ex-cream);
+  --color-second: #e6c36a;
+  --color-third: #ddd5c0;
+  --color-deep: #0e353c;
+  --color-soft: #86b8b2;
+  --color-action: #f0905a;
+}
