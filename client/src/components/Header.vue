@@ -1,34 +1,43 @@
 <template>
   <header>
     <div class="container inner">
-      <router-link to="/">
-        <span class="logo">Exchequer</span>
-      </router-link>
-      <nav>
-        <span v-if="auth.user" class="current-user">{{ auth.user.email }}</span>
-        <router-link v-if="auth.user" to="/dashboard" :class="isRoute('/dashboard')">Dashboard</router-link>
-        <span class="logout" v-if="auth.user" @click="auth.handleLogout()">Logout</span>
-        <router-link v-else to="/login" :class="isRoute('/login')">Login</router-link>
-        <div class="btn" @click="ui.toggleDark()">Dark</div>
+      <router-link to="/" class="logo">Exchequer</router-link>
+      <nav aria-label="Main">
+        <template v-if="auth.user">
+          <span class="current-user">{{ auth.user.email }}</span>
+          <router-link to="/dashboard">Dashboard</router-link>
+          <button type="button" class="link-btn" @click="logOut">Logout</button>
+        </template>
+        <router-link v-else to="/login">Login</router-link>
+        <button type="button" :aria-pressed="ui.isDark" @click="ui.toggleDark()">Dark</button>
       </nav>
     </div>
+    <p v-if="errorMessage" role="alert" class="container">{{ errorMessage }}</p>
   </header>
 </template>
+
+<script setup lang="ts">
+import { ref } from 'vue';
+import { useRouter } from 'vue-router';
+import { useAuthStore } from '@/stores/auth';
+import { useUiStore } from '@/stores/ui';
+
+const router = useRouter();
+const auth = useAuthStore();
+const ui = useUiStore();
+const errorMessage = ref('');
+
+const logOut = async () => {
+  errorMessage.value = '';
+  try {
+    await auth.logOut();
+    router.push('/login');
+  } catch {
+    errorMessage.value = 'Could not log out. Please try again.';
+  }
+};
+</script>
 
 <style scoped>
 @import '@/assets/styles/components/Header.css';
 </style>
-
-<script setup>
-import { useRoute } from 'vue-router';
-import { useAuthStore } from '@/stores/auth';
-import { useUiStore } from '@/stores/ui';
-
-const route = useRoute();
-const auth = useAuthStore();
-const ui = useUiStore();
-
-const isRoute = (value) => ({
-  'active': route.path === value,
-})
-</script>

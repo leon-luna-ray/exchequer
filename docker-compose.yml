@@ -1,0 +1,52 @@
+# Local development only. Production is built from Dockerfile and deployed to Fly.
+services:
+  mongo:
+    image: mongo:7
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  server:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    init: true
+    command: ["node", "--watch", "index.ts"]
+    # These take priority over .env, so the remote database is never used here.
+    environment:
+      MONGODB_URI: mongodb://mongo:27017
+      SECRET_KEY: local-dev-only-secret
+      NODE_ENV: development
+      PORT: "8090"
+    ports:
+      - "127.0.0.1:8090:8090"
+    volumes:
+      - .:/app
+      # Keep the container's Linux modules instead of the host's.
+      - /app/node_modules
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+  client:
+    build:
+      context: ./client
+      dockerfile: ../Dockerfile.dev
+    init: true
+    command: ["./node_modules/.bin/vite", "--host", "0.0.0.0"]
+    environment:
+      API_PROXY_TARGET: http://server:8090
+    ports:
+      - "127.0.0.1:5173:5173"
+    volumes:
+      - ./client:/app
+      - /app/node_modules
+    depends_on:
+      - server
+
+volumes:
+  mongo-data:

@@ -1,31 +1,57 @@
 <template>
-    <main id="login" class="page centered-content">
-        <FormPanel @submit.prevent="auth.handleLogin">
-            <template v-slot:logo>Login</template>
-            <template v-slot:form>
-                <label for="email">Email</label>
-                <input type="email" id="email" v-model="loginEmail" />
+  <div class="centered-content">
+    <FormPanel title="Login" @submit="submit">
+      <p v-if="message" role="status" class="notice">{{ message }}</p>
+      <label for="email">Email</label>
+      <input id="email" v-model="email" type="email" autocomplete="email" required>
 
-                <label for="password">Password</label>
-                <input type="password" id="password" v-model="loginPassword" />
-                <div class="btn-wrap">
-                    <button class="btn" type="submit">Login</button>
-                </div>
-                <div class="message">
-                    <span class="small-text">Don't have an account? </span>
-                    <router-link to="/register">Click here to register</router-link>
-                </div>
-            </template>
-        </FormPanel>
-    </main>
+      <label for="password">Password</label>
+      <input id="password" v-model="password" type="password" autocomplete="current-password" required>
+
+      <p v-if="errorMessage" role="alert" class="error">{{ errorMessage }}</p>
+      <div class="btn-wrap">
+        <button type="submit">Login</button>
+      </div>
+      <p class="message">
+        Don't have an account?
+        <router-link to="/register">Click here to register</router-link>
+      </p>
+    </FormPanel>
+  </div>
 </template>
 
-<script setup>
-import { storeToRefs } from 'pinia';
-import { useAuthStore } from '@/stores/auth'
+<script setup lang="ts">
+import { computed, ref } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
+import { getErrorMessage } from '@/lib/api';
+import { useAuthStore } from '@/stores/auth';
 import FormPanel from '@/components/FormPanel.vue';
 
+const route = useRoute();
+const router = useRouter();
 const auth = useAuthStore();
-const { loginEmail, loginPassword } = storeToRefs(auth);
-</script>
 
+const email = ref('');
+const password = ref('');
+const errorMessage = ref('');
+
+const message = computed(() => {
+  if ('registered' in route.query) return 'Your account is ready. You can log in now.';
+  if ('expired' in route.query) return 'Your login has expired. Please log in again.';
+  return '';
+});
+
+const submit = async () => {
+  errorMessage.value = '';
+  try {
+    await auth.logIn({ email: email.value, password: password.value });
+    router.push('/dashboard');
+  } catch (error) {
+    password.value = '';
+    const reason = getErrorMessage(error);
+    errorMessage.value = reason === 'Authentication failed'
+      ? 'Wrong email or password.'
+      : reason ?? 'Login failed. Please try again.';
+  }
+};
+</script>

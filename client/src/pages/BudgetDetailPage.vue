@@ -1,27 +1,37 @@
 <template>
-    <div v-if="budgetDetailData" class="container flex-col-1">
-        <h1>Budget Detail</h1>
-        <div class="flex-col-03">
-            <h2>{{ budgetDetailData.title }}</h2>
-            <p>{{ budgetDetailData.description }}</p>
-            <p>{{ formatTimestamp(budgetDetailData.createdAt) }}</p>
-            <p>Currency: {{ budgetDetailData.localCurrency }}</p>
-        </div>
-    </div>
+  <div class="container flex-col-1">
+    <template v-if="budget">
+      <h1>{{ budget.title }}</h1>
+      <div class="flex-col-03">
+        <p v-if="budget.amount != null">Amount: {{ formatAmount(budget.amount, budget.localCurrency) }}</p>
+        <p v-if="budget.description">{{ budget.description }}</p>
+        <p>{{ formatDate(budget.createdAt) }}</p>
+        <p v-if="budget.localCurrency">Currency: {{ budget.localCurrency }}</p>
+      </div>
+    </template>
+    <template v-else>
+      <h1>Budget</h1>
+      <p :role="errorMessage ? 'alert' : undefined">{{ errorMessage || 'Loading...' }}</p>
+    </template>
+    <p><router-link to="/dashboard" class="text-link">Back to your budgets</router-link></p>
+  </div>
 </template>
 
-<script setup>
-import { onMounted } from 'vue';
-import { storeToRefs } from 'pinia';
-import { useRoute } from 'vue-router';
-import { useBudgetStore } from '@/stores/budget';
-import { formatTimestamp } from '@/lib/date'
+<script setup lang="ts">
+import { onMounted, ref } from 'vue';
+import { fetchBudget, getErrorMessage } from '@/lib/api';
+import { formatAmount, formatDate } from '@/lib/format';
+import type { Budget } from '@/types';
 
-const route = useRoute();
-const budgetStore = useBudgetStore();
-const { budgetDetailData } = storeToRefs(budgetStore);
+const props = defineProps<{ id: string }>();
+const budget = ref<Budget | null>(null);
+const errorMessage = ref('');
 
 onMounted(async () => {
-    await budgetStore.fetchBudgetDetail(route.params.id);
-})
+  try {
+    budget.value = await fetchBudget(props.id);
+  } catch (error) {
+    errorMessage.value = getErrorMessage(error) ?? 'Could not load the budget. Please refresh the page.';
+  }
+});
 </script>
