@@ -18,7 +18,7 @@
 @import '@/assets/styles/components/Hero.css';
 </style>
 
-<script setup>
+<script setup lang="ts">
 import { useAuthStore } from '@/stores/auth';
 const auth = useAuthStore();
 </script>

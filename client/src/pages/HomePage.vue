@@ -1,9 +1,7 @@
 <template>
-    <main id="home" class="page flex-col-2">
-        <Hero />
-    </main>
+  <Hero />
 </template>
 
-<script setup>
-import Hero from '@/components/Hero.vue'
+<script setup lang="ts">
+import Hero from '@/components/Hero.vue';
 </script>
