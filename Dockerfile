@@ -30,6 +30,7 @@ WORKDIR /app
 
 COPY --from=deps /app/node_modules ./node_modules
 COPY package.json index.ts app.ts env.ts ./
+COPY lib ./lib
 COPY middleware ./middleware
 COPY models ./models
 COPY routes ./routes

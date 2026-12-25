@@ -1,0 +1,44 @@
+.amounts {
+  position: relative;
+}
+.price {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-block: var(--space-5) var(--space-6);
+  background-color: var(--home-color, var(--color-main));
+  color: var(--on-home-color, var(--color-on-main));
+}
+/* The local currency keeps its color when they swap places */
+.price.local {
+  background-color: var(--color-second);
+  color: var(--color-on-block);
+}
+.price label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+.price input {
+  width: 100%;
+  padding: 0;
+  border: none;
+  font: 600 clamp(2.75rem, 14vw, 4rem) / 1.15 var(--font-heading);
+  font-variant-numeric: lining-nums;
+  color: inherit;
+  background: none;
+}
+.price input::placeholder {
+  color: inherit;
+  opacity: 0.45;
+}
+.swap,
+.swap:hover:not(:disabled) {
+  position: absolute;
+  inset-block-start: calc(50% - 1.75rem);
+  inset-inline-end: var(--gutter);
+  width: 3.5rem;
+  height: 3.5rem;
+  padding: 0;
+  color: var(--ex-cream);
+  background-color: var(--ex-black);
+}

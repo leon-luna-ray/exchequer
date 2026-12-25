@@ -1,55 +1,27 @@
-.border-red {
-  border: 3px solid red;
-}
-.border-green {
-  border: 3px solid green;
-}
-.border-blue {
-  border: 3px solid blue;
-}
 .container {
+  width: 100%;
   max-width: 1440px;
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: 2rem;
-  padding-right: 2rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
 }
-.centered-content {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 80vh;
-}
-.flex-col-03 {
+/* Children in a column, with an even gap: <div class="stack"> */
+.stack {
   display: flex;
   flex-direction: column;
-  row-gap: 0.3rem;
-}
-.flex-col-05 {
-  display: flex;
-  flex-direction: column;
-  row-gap: 0.5rem;
-}
-.flex-col-1 {
-  display: flex;
-  flex-direction: column;
-  row-gap: 1rem;
-}
-.flex-col-2 {
-  display: flex;
-  flex-direction: column;
-  row-gap: 2rem;
-}
-.flex-col-4 {
-  display: flex;
-  flex-direction: column;
-  row-gap: 4rem;
-}
-.hidden {
-  display: none;
+  gap: var(--stack-gap, var(--space-4));
 }
 .text-link {
   text-decoration: underline;
+}
+.muted {
+  color: var(--color-muted);
+}
+.error {
+  font-weight: 600;
+  color: var(--color-error);
+}
+.notice {
+  font-weight: 600;
 }
 .sr-only {
   position: absolute;
@@ -61,44 +33,10 @@
 }
 .skip-link {
   position: absolute;
-  top: 0.5rem;
-  left: 0.5rem;
+  inset-block-start: var(--space-2);
+  inset-inline-start: var(--space-2);
   z-index: 10;
 }
 .skip-link:not(:focus) {
   transform: translateY(-200%);
-}
-/* Messages on forms and pages */
-.error {
-  font-weight: 600;
-  color: #b3261e;
-}
-.dark .error {
-  color: #ffb4ab;
-}
-.notice {
-  font-weight: 600;
-  text-align: center;
-  margin-bottom: 1rem;
-}
-
-@media screen and (max-width: 768px) {
-  .container {
-    padding-left: 1rem;
-    padding-right: 1rem;
-  }
-  .centered-content {
-    height: 100%;
-  }
-}
-
-/* Animation */
-@media (prefers-reduced-motion: no-preference) {
-  .scale-div {
-    transition: transform 0.3s ease-in-out;
-  }
-
-  .scale-div:hover {
-    transform: scale(1.01);
-  }
 }

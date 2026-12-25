@@ -1,47 +1,36 @@
-.inner {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 4rem;
+.intro {
+  padding-block: var(--space-4) var(--space-5);
 }
-
-.budget-list {
-  list-style: none;
-  padding: 2rem 0;
-}
-
-.budget-list li {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-}
-.budget-list a {
-  display: flex;
+.trips {
   flex: 1;
-  gap: 1rem;
-  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
+}
+.trip {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-5);
+  height: 100%;
+  min-height: 12rem;
+  padding-block: var(--space-5);
   overflow-wrap: anywhere;
 }
-.budget-list svg {
-  flex-shrink: 0;
+.trip:focus-visible {
+  outline-offset: -6px;
 }
-.budget-list a div {
-  min-width: 0;
+.trip:hover h2 {
+  text-decoration: underline;
 }
-
-.no-items {
-  padding: 2rem 0;
+.trip .amount {
+  font-size: var(--text-2xl);
 }
-
-@media screen and (max-width: 768px) {
-  .inner,
-  .budget-list {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2rem;
-  }
-
-  .user-budgets h2 {
-    text-align: center;
-    padding-bottom: 2rem;
-  }
+.money {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0 var(--space-4);
+  font-size: var(--text-sm);
+  font-weight: 600;
 }

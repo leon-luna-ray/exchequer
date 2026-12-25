@@ -1,0 +1,8 @@
+.details {
+  padding: var(--space-5) var(--gutter);
+}
+.after {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+}

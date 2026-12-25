@@ -1,13 +1,14 @@
 <template>
   <footer>
-    <div class="inner">
-      <span>This app is in development. <span aria-hidden="true">🚧</span></span>
-      <span>©{{ year }} <a href="https://www.rayluna.dev/" target="_blank">Ray Luna</a></span>
-    </div>
+    <!-- The service asks for this link on pages that use its rates -->
+    <a href="https://www.exchangerate-api.com" target="_blank">{{ t('ratesBy') }}</a>
+    <span>©{{ year }} <a href="https://www.rayluna.dev/" target="_blank">Ray Luna</a></span>
   </footer>
 </template>
 
 <script setup lang="ts">
+import { t } from '@/lib/i18n';
+
 const year = new Date().getFullYear();
 </script>
 

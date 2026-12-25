@@ -1,41 +1,21 @@
 <template>
   <header>
-    <div class="container inner">
-      <router-link to="/" class="logo">Exchequer</router-link>
-      <nav aria-label="Main">
-        <template v-if="auth.user">
-          <span class="current-user">{{ auth.user.email }}</span>
-          <router-link to="/dashboard">Dashboard</router-link>
-          <button type="button" class="link-btn" @click="logOut">Logout</button>
-        </template>
-        <router-link v-else to="/login">Login</router-link>
-        <button type="button" :aria-pressed="ui.isDark" @click="ui.toggleDark()">Dark</button>
-      </nav>
+    <div class="container">
+      <router-link to="/" class="logo" lang="en">Exchequer</router-link>
+      <div class="header-actions">
+        <router-link v-if="!auth.user" to="/login">{{ t('logIn') }}</router-link>
+        <UserMenu />
+      </div>
     </div>
-    <p v-if="errorMessage" role="alert" class="container">{{ errorMessage }}</p>
   </header>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
-import { useRouter } from 'vue-router';
+import { t } from '@/lib/i18n';
 import { useAuthStore } from '@/stores/auth';
-import { useUiStore } from '@/stores/ui';
+import UserMenu from '@/components/UserMenu.vue';
 
-const router = useRouter();
 const auth = useAuthStore();
-const ui = useUiStore();
-const errorMessage = ref('');
-
-const logOut = async () => {
-  errorMessage.value = '';
-  try {
-    await auth.logOut();
-    router.push('/login');
-  } catch {
-    errorMessage.value = 'Could not log out. Please try again.';
-  }
-};
 </script>
 
 <style scoped>

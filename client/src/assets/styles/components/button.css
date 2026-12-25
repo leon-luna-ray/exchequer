@@ -1,0 +1,48 @@
+button,
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: var(--space-3) var(--space-5);
+  border: none;
+  font: 600 1.0625rem / 1.2 var(--font-body);
+  text-align: center;
+  color: var(--color-on-block);
+  background-color: var(--color-action);
+  cursor: pointer;
+}
+.btn.deep {
+  color: var(--color-on-deep);
+  background-color: var(--color-deep);
+}
+/* A full block of its own */
+.btn.wide {
+  width: 100%;
+  min-height: 5rem;
+  font-size: 1.1875rem;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+@media (hover: hover) {
+  button:hover:not(:disabled),
+  .btn:hover {
+    background-color: color-mix(in oklab, var(--color-action), white 25%);
+  }
+  .btn.deep:hover:not(:disabled) {
+    background-color: color-mix(in oklab, var(--color-deep), white 12%);
+  }
+}
+
+/* Looks like a link. Repeats the hover selector so it stays plain. */
+.link-btn,
+.link-btn:hover:not(:disabled) {
+  min-height: var(--tap);
+  padding: 0;
+  font-size: var(--text-sm);
+  color: inherit;
+  background: none;
+  text-decoration: underline;
+}

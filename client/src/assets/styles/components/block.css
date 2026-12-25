@@ -1,0 +1,32 @@
+/* A flat block of color: the main shape of the design */
+.block {
+  padding: var(--space-4) var(--gutter);
+  color: var(--color-on-block);
+}
+.block.main {
+  color: var(--color-on-main);
+  background-color: var(--color-main);
+}
+.block.second {
+  background-color: var(--color-second);
+}
+.block.third {
+  background-color: var(--color-third);
+}
+.block.deep {
+  color: var(--color-on-deep);
+  background-color: var(--color-deep);
+}
+
+/* Money. In a list, digits line up */
+.amount {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: var(--text-xl);
+  font-variant-numeric: lining-nums;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.digits {
+  font-variant-numeric: lining-nums tabular-nums;
+}

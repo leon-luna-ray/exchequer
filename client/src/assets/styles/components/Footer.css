@@ -1,11 +1,10 @@
 footer {
-  padding: 2rem 0;
-}
-footer .inner {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   justify-content: center;
-  align-items: center;
+  gap: var(--space-2) var(--space-5);
+  padding: var(--space-6) var(--gutter);
+  font-size: 0.8125rem;
 }
 footer a {
   text-decoration: underline;

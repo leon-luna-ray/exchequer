@@ -1,0 +1,20 @@
+.rate-line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0 var(--space-4);
+  font-size: var(--text-sm);
+}
+.rate-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3);
+}
+.rate-form .field {
+  flex: 1 1 10rem;
+}
+.rate-form .error {
+  flex-basis: 100%;
+}
