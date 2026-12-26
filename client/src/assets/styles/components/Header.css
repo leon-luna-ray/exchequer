@@ -6,6 +6,9 @@ header .container {
   padding-block: var(--space-4);
 }
 .logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
   font-family: var(--font-heading);
   font-size: var(--text-xl);
   font-weight: 600;
@@ -21,4 +24,10 @@ header .container {
   display: flex;
   align-items: center;
   min-height: var(--tap);
+}
+
+@media (max-width: 22.5rem) {
+  .logo {
+    font-size: var(--text-lg);
+  }
 }

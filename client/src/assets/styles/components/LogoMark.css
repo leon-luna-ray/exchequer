@@ -1,0 +1,14 @@
+.logo-mark {
+  flex: none;
+  width: 1.3em;
+  height: 1.3em;
+}
+.logo-tile {
+  fill: var(--logo-tile);
+}
+.logo-out {
+  stop-color: var(--logo-out);
+}
+.logo-back {
+  stop-color: var(--logo-back);
+}

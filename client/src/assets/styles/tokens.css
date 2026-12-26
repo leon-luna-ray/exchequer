@@ -15,6 +15,10 @@
   --ex-peach: #f1a96a;
 
   /* The page. Dark mode replaces these */
+  --logo-tile: var(--ex-black);
+  --logo-out: var(--ex-yellow);
+  --logo-back: var(--ex-verdigris);
+
   --color-page: var(--ex-cream);
   --color-surface: var(--ex-paper);
   --color-text: var(--ex-black);
@@ -63,6 +67,10 @@
 }
 
 .dark {
+  --logo-tile: var(--ex-cream);
+  --logo-out: #e0a100;
+  --logo-back: #1c8f90;
+
   --color-page: var(--ex-black);
   --color-surface: #262827;
   --color-text: var(--ex-cream);
