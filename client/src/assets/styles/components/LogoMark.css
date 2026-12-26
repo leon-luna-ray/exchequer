@@ -3,12 +3,18 @@
   width: 1.3em;
   height: 1.3em;
 }
-.logo-tile {
+.tile {
   fill: var(--logo-tile);
 }
-.logo-out {
-  stop-color: var(--logo-out);
+.wing {
+  fill: var(--logo-wing);
 }
-.logo-back {
-  stop-color: var(--logo-back);
+.wing-far {
+  fill: var(--logo-wing-far);
+}
+.body {
+  fill: var(--logo-body);
+}
+.tail {
+  fill: var(--logo-tail);
 }

@@ -12,8 +12,8 @@ services:
 
   server:
     build:
-      context: .
-      dockerfile: Dockerfile.dev
+      context: ./server
+      dockerfile: ../Dockerfile.dev
     init: true
     command: ["node", "--watch", "index.ts"]
     # These take priority over .env, so the remote database is never used here.
@@ -25,7 +25,7 @@ services:
     ports:
       - "127.0.0.1:8090:8090"
     volumes:
-      - .:/app
+      - ./server:/app
       # Keep the container's Linux modules instead of the host's.
       - /app/node_modules
     depends_on:
