@@ -1,6 +1,6 @@
 # Exchequer
 
-[![Fly Deploy](https://github.com/leon-luna-ray/exchequer/actions/workflows/fly-deploy.yml/badge.svg?branch=main)](https://github.com/leon-luna-ray/exchequer/actions/workflows/fly-deploy.yml)
+[![Deploy to Fly.io](https://github.com/leon-luna-ray/exchequer/actions/workflows/fly-deploy.yml/badge.svg?branch=main)](https://github.com/leon-luna-ray/exchequer/actions/workflows/fly-deploy.yml)
 [![Website](https://img.shields.io/website?url=https%3A%2F%2Fexchequer.rayluna.app&label=website)](https://exchequer.rayluna.app/)
 [![Last commit](https://img.shields.io/github/last-commit/leon-luna-ray/exchequer/main)](https://github.com/leon-luna-ray/exchequer/commits/main)
 [![Node version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fleon-luna-ray%2Fexchequer%2Fmain%2Fserver%2Fpackage.json&query=%24.engines.node&label=node&color=339933)](./server/package.json)
@@ -78,7 +78,7 @@ docker compose up --build
 
 Tests use [Vitest](https://vitest.dev/). The server tests send real requests to the API with a temporary in-memory MongoDB, so they never touch your database. MongoDB is downloaded the first time they run. Use `pnpm test:watch` to rerun them as you work.
 
-Pushing to `main` deploys the app only if the type checks and all tests pass.
+Pushing to `main` deploys the app to Fly.io only if the type checks and all tests pass.
 
 ## Technologies
 
