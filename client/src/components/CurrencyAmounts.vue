@@ -2,15 +2,18 @@
   <div class="amounts">
     <div v-for="side in sides" :key="side" class="block price" :class="side">
       <label :for="side">{{ getCurrencyName(currencies[side]) }}</label>
-      <input
-        :id="side"
-        v-model="texts[side]"
-        type="text"
-        inputmode="decimal"
-        autocomplete="off"
-        :placeholder="toInput(0, currencies[side])"
-        @input="convertFrom(side)"
-      >
+      <div class="amount">
+        <label v-if="symbols[side]" :for="side" class="symbol" :class="{ long: symbols[side]!.length > 1 }" dir="auto" aria-hidden="true">{{ symbols[side] }}</label>
+        <input
+          :id="side"
+          v-model="texts[side]"
+          type="text"
+          inputmode="decimal"
+          autocomplete="off"
+          :placeholder="toInput(0, currencies[side])"
+          @input="convertFrom(side)"
+        >
+      </div>
     </div>
     <button v-if="sides.length > 1" type="button" class="swap" :aria-label="t('swapCurrencies')" @click="isSwapped = !isSwapped">
       <IconSwap />
@@ -20,7 +23,7 @@
 
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
-import { convert, getCurrencyName, parseAmount, toInput } from '@/lib/convert';
+import { convert, getCurrencyName, getSymbol, parseAmount, toInput } from '@/lib/convert';
 import { t } from '@/lib/i18n';
 import IconSwap from '@/components/icons/IconSwap.vue';
 
@@ -31,6 +34,7 @@ const props = defineProps<{ local: string; home: string; rate?: number }>();
 const amount = defineModel<number | null>({ required: true });
 
 const currencies = computed(() => ({ local: props.local, home: props.home }));
+const symbols = computed(() => ({ local: getSymbol(props.local), home: getSymbol(props.home) }));
 const texts = ref<Record<Side, string>>({ local: '', home: '' });
 const typed = ref<Side>('local');
 const isSwapped = ref(false);

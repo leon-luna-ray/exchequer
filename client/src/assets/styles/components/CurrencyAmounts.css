@@ -14,18 +14,32 @@
   background-color: var(--color-second);
   color: var(--color-on-block);
 }
-.price label {
+.price > label {
   font-size: var(--text-sm);
   font-weight: 600;
 }
-.price input {
-  width: 100%;
-  padding: 0;
-  border: none;
+.amount {
+  display: flex;
+  align-items: baseline;
   font: 600 clamp(2.75rem, 14vw, 4rem) / 1.15 var(--font-heading);
   font-variant-numeric: lining-nums;
+}
+.symbol.long {
+  font-size: 0.5em;
+  white-space: nowrap;
+}
+.price input {
+  flex: 1;
+  width: 0;
+  padding: 0;
+  border: none;
+  font: inherit;
+  font-variant-numeric: inherit;
   color: inherit;
   background: none;
+}
+.symbol.long + input {
+  margin-inline-start: 0.15em;
 }
 .price input::placeholder {
   color: inherit;
