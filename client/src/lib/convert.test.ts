@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { convert, getCurrencyName, listCurrencies, parseAmount, toInput } from '@/lib/convert';
+import { convert, getCurrencyName, getSymbol, listCurrencies, parseAmount, toInput } from '@/lib/convert';
 
 describe('parseAmount', () => {
   it.each([
@@ -31,10 +31,11 @@ describe('convert', () => {
 
 describe('currencies', () => {
   it('are named with their ISO code', () => {
-    expect(getCurrencyName('EUR')).toBe('Euro (EUR, €)');
-    expect(getCurrencyName('CAD')).toBe('Canadian Dollar (CAD, CA$)');
-    expect(getCurrencyName('THB')).toBe('Thai Baht (THB, ฿)');
-    expect(getCurrencyName('CHF')).toBe('Swiss Franc (CHF)');
+    expect(getCurrencyName('EUR')).toBe('Euro (EUR)');
+  });
+
+  it('have a symbol, unless it is only the code', () => {
+    expect(['EUR', 'CAD', 'THB', 'CHF'].map(getSymbol)).toEqual(['€', 'CA$', '฿', undefined]);
   });
 
   it('are only the ones in use', () => {

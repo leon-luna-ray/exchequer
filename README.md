@@ -3,7 +3,7 @@
 [![Fly Deploy](https://github.com/leon-luna-ray/exchequer/actions/workflows/fly-deploy.yml/badge.svg?branch=main)](https://github.com/leon-luna-ray/exchequer/actions/workflows/fly-deploy.yml)
 [![Website](https://img.shields.io/website?url=https%3A%2F%2Fexchequer.rayluna.app&label=website)](https://exchequer.rayluna.app/)
 [![Last commit](https://img.shields.io/github/last-commit/leon-luna-ray/exchequer/main)](https://github.com/leon-luna-ray/exchequer/commits/main)
-[![Node version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fleon-luna-ray%2Fexchequer%2Fmain%2Fpackage.json&query=%24.engines.node&label=node&color=339933)](./package.json)
+[![Node version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fleon-luna-ray%2Fexchequer%2Fmain%2Fserver%2Fpackage.json&query=%24.engines.node&label=node&color=339933)](./server/package.json)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow)](https://opensource.org/licenses/MIT)
 
 A travel budget tracker: set a budget for each trip, type prices in the local currency or your own, and see what you have left in both.
@@ -49,6 +49,12 @@ The styles are plain CSS, with no framework. See it live at [/design](https://ex
 
 To add a language, add a file to [locales](client/src/locales) and list it in [i18n.ts](client/src/lib/i18n.ts).
 
+## Project structure
+
+- [client/](client): the Vue app
+- [server/](server): the Express API, which also serves the built client in production
+- [docs/images/](docs/images): README images
+
 ## Setup
 
 You need [Docker](https://docs.docker.com/get-docker/). This starts the client, the server and a local MongoDB with hot reload. No `.env` file is needed.
@@ -65,8 +71,8 @@ docker compose up --build
 | Stop | `docker compose down` |
 | Stop and erase the local database | `docker compose down -v` |
 | Pick up dependency changes | `docker compose up --build -V` |
-| Run tests | `pnpm test`, in the root and in `client/` (run `pnpm install` in each first) |
-| Check types | `pnpm typecheck`, in the root and in `client/` (run `pnpm install` in each first) |
+| Run tests | `pnpm test`, in `server/` and in `client/` (run `pnpm install` in each first) |
+| Check types | `pnpm typecheck`, in `server/` and in `client/` (run `pnpm install` in each first) |
 
 ## Tests
 

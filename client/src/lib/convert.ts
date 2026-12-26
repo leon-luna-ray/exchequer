@@ -1,4 +1,4 @@
-import { language, locale } from '@/lib/i18n';
+import { locale } from '@/lib/i18n';
 
 // ISO 4217 codes, such as EUR
 const CODES = Intl.supportedValuesOf('currency');
@@ -8,7 +8,8 @@ const RETIRED = ['ANG', 'BGN', 'CUC', 'HRK', 'SLL', 'XSU', 'ZWL'];
 
 export const isCurrency = (value?: string): value is string => !!value && CODES.includes(value);
 
-const getSymbol = (code: string) => {
+/** The symbol in the current language, such as "€". Some currencies have none. */
+export const getSymbol = (code: string) => {
   const read = (currencyDisplay: 'symbol' | 'narrowSymbol') =>
     new Intl.NumberFormat(locale.value, { style: 'currency', currency: code, currencyDisplay })
       .formatToParts(0)
@@ -19,13 +20,9 @@ const getSymbol = (code: string) => {
   return [read('symbol'), read('narrowSymbol')].find((symbol) => symbol !== code);
 };
 
-/** The name in the current language with the ISO code and symbol, such as "Euro (EUR, €)". */
-export const getCurrencyName = (code: string) => {
-  const name = new Intl.DisplayNames(locale.value, { type: 'currency' }).of(code);
-  const symbol = getSymbol(code);
-  // The invisible marks keep "US$" in order in right-to-left text
-  return `${name} (${code}${symbol ? `, ${language.value === 'ar' ? `\u2068${symbol}\u2069` : symbol}` : ''})`;
-};
+/** The name in the current language with the ISO code, such as "Euro (EUR)". */
+export const getCurrencyName = (code: string) =>
+  `${new Intl.DisplayNames(locale.value, { type: 'currency' }).of(code)} (${code})`;
 
 /** Every currency in use, sorted by name. */
 export const listCurrencies = () =>

@@ -10,5 +10,5 @@
     "verbatimModuleSyntax": true,
     "allowImportingTsExtensions": true
   },
-  "exclude": ["node_modules", "client"]
+  "exclude": ["node_modules"]
 }
