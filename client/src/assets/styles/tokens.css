@@ -15,10 +15,9 @@
   --ex-peach: #f1a96a;
 
   /* The page. Dark mode replaces these */
-  --logo-tile: var(--ex-black);
-  --logo-wing: var(--ex-yellow);
-  --logo-wing-far: var(--ex-pistachio);
-  --logo-body: var(--ex-verdigris);
+  --logo-wing: #e0a100;
+  --logo-wing-far: #7fae78;
+  --logo-body: #1c8f90;
   --logo-tail: var(--ex-bluegray);
 
   --color-page: var(--ex-cream);
@@ -69,10 +68,10 @@
 }
 
 .dark {
-  --logo-tile: var(--ex-cream);
-  --logo-wing: #e0a100;
-  --logo-wing-far: #7fae78;
-  --logo-body: #1c8f90;
+  --logo-wing: var(--ex-yellow);
+  --logo-wing-far: var(--ex-pistachio);
+  --logo-body: var(--ex-verdigris);
+  --logo-tail: #3f8fae;
 
   --color-page: var(--ex-black);
   --color-surface: #262827;
