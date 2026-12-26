@@ -31,7 +31,10 @@ describe('convert', () => {
 
 describe('currencies', () => {
   it('are named with their ISO code', () => {
-    expect(getCurrencyName('EUR')).toBe('Euro (EUR)');
+    expect(getCurrencyName('EUR')).toBe('Euro (EUR, €)');
+    expect(getCurrencyName('CAD')).toBe('Canadian Dollar (CAD, CA$)');
+    expect(getCurrencyName('THB')).toBe('Thai Baht (THB, ฿)');
+    expect(getCurrencyName('CHF')).toBe('Swiss Franc (CHF)');
   });
 
   it('are only the ones in use', () => {
