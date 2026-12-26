@@ -5,12 +5,6 @@
     .wing-far { fill: #8ec187 }
     .body { fill: #28afb0 }
     .tail { fill: #19647e }
-    @media (prefers-color-scheme: dark) {
-      .tile { fill: #fdf9ef }
-      .wing { fill: #e0a100 }
-      .wing-far { fill: #7fae78 }
-      .body { fill: #1c8f90 }
-    }
   </style>
   <rect class="tile" width="32" height="32" rx="8" />
   <g transform="translate(.25 1.75) scale(.97)">

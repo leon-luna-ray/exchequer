@@ -17,7 +17,12 @@ export type Theme = keyof typeof THEMES;
 
 export const useUiStore = defineStore('ui', () => {
   // 'light', 'dark', or 'auto' to follow the device
-  const { store: appearance } = useColorMode();
+  const { store: appearance, state: mode } = useColorMode();
+  watchEffect(() => {
+    document
+      .querySelector('link[rel="icon"][type="image/svg+xml"]')
+      ?.setAttribute('href', mode.value === 'dark' ? '/favicon-dark.svg' : '/favicon.svg');
+  });
 
   const theme = useStorage<Theme>('exchequer-theme', 'classic');
   watchEffect(() => {
